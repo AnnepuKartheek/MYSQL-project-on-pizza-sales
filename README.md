@@ -1,76 +1,81 @@
 # Pizza Sales Analysis | MySQL
 
-## Project Overview
-
-A SQL portfolio project that analyses pizza sales data to answer practical business questions about order volume, revenue, product performance, category contribution and customer ordering patterns.
+A SQL portfolio project that explores pizza sales data through relational queries. It covers order volume, product performance, category contribution, sales trends and data quality checks.
 
 ## Business Questions
 
 - How many orders were placed and how many pizzas were sold?
-- What is the total revenue?
-- Which pizza types and sizes perform best?
+- What is the gross sales value based on listed menu prices?
+- Which pizza types and sizes are most popular?
 - Which categories contribute most to sales?
 - At what times are orders most frequent?
 - What is the average number of pizzas sold per day?
-- How does revenue change over time?
+- How do sales change by day, month and weekday?
 
 ## Database Schema
 
-The analysis queries use four related tables:
+The project uses four related tables.
 
-| Table | Role | Key fields used |
+| Table | Grain | Key fields |
 |---|---|---|
-| `orders` | Order header | `order_id`, `order_date`, `order_time` |
-| `order_details` | Items in each order | `order_details_id`, `order_id`, `pizza_id`, `quantity` |
-| `pizzas` | Pizza size and price | `pizza_id`, `pizza_type_id`, `size`, `price` |
-| `pizza_types` | Pizza names and categories | `pizza_type_id`, `name`, `category` |
+| `orders` | One row per order | `order_id`, `order_date`, `order_time` |
+| `order_details` | One row per pizza line | `order_details_id`, `order_id`, `pizza_id`, `quantity` |
+| `pizzas` | One row per size/SKU | `pizza_id`, `pizza_type_id`, `size`, `price` |
+| `pizza_types` | One row per pizza type | `pizza_type_id`, `name`, `category` |
 
-## Tools and SQL Concepts
+### Relationships
 
-- MySQL and MySQL Workbench
-- SELECT, filtering, sorting and aggregation
-- INNER JOIN across related tables
-- GROUP BY and HAVING
-- Date and time functions
-- Common table expressions (CTEs)
-- Window functions for ranking and contribution analysis
+```mermaid
+erDiagram
+    orders ||--o{ order_details : contains
+    pizzas ||--o{ order_details : appears_in
+    pizza_types ||--o{ pizzas : defines
+```
 
-## Revenue Calculation
+## SQL Concepts Demonstrated
 
-Revenue is calculated from item quantity multiplied by the listed pizza price:
+- SELECT, filtering, sorting and aggregation.
+- INNER JOIN across related tables.
+- GROUP BY and HAVING.
+- Date and time functions.
+- Common table expressions (CTEs).
+- Window functions, including `DENSE_RANK()` and window aggregates.
+- Data validation queries for keys, missing values and invalid measures.
+
+## Revenue Definition
+
+Gross sales are calculated using the listed menu price multiplied by item quantity:
 
 ```sql
 SUM(order_details.quantity * pizzas.price)
 ```
 
+This is not net revenue: the available calculation does not account for discounts, taxes, refunds or other adjustments. The dataset's currency is not assumed.
+
+## Repository Contents
+
+- `Pizza sales project on MYSQL.sql` — core business analysis queries.
+- `advanced_queries.sql` — daily/monthly trends, category contribution, ranking, average order value and weekday analysis.
+- `data_quality_checks.sql` — checks for row counts, duplicate identifiers, unmatched keys, missing values, quantities, prices and date coverage.
+- `SCHEMA_AND_METRICS.md` — table grain, relationships and metric definitions.
+- `pizza_sales.zip` — dataset archive.
+
 ## How to Run
 
 1. Download and extract `pizza_sales.zip`.
 2. Create or select a MySQL database.
-3. Import the four dataset tables.
-4. Open `Pizza sales project on MYSQL.sql` in MySQL Workbench.
-5. Run the queries after confirming the table and column names.
-6. Run `data_quality_checks.sql` to inspect the imported data before interpreting results.
-7. Review `advanced_queries.sql` for additional analysis patterns.
+3. Import the four source tables and confirm their column names.
+4. Open `Pizza sales project on MYSQL.sql` in MySQL Workbench and execute the core queries.
+5. Run `data_quality_checks.sql` and investigate any flagged records.
+6. Run `advanced_queries.sql` for additional analysis.
 
-## Repository Contents
+The scripts are written for MySQL; CTEs and window functions require MySQL 8.0 or later.
 
-- `Pizza sales project on MYSQL.sql` — core analysis queries
-- `advanced_queries.sql` — additional trend, contribution and ranking queries
-- `data_quality_checks.sql` — checks for duplicate keys, orphan records, missing values and invalid quantities/prices
-- `pizza_sales.zip` — dataset archive
-- `README.md` — project documentation
+## Data Quality and Interpretation
 
-## Data Validation
+The quality-check script is designed to flag duplicate identifiers, unmatched foreign keys, missing values, non-positive quantities/prices and date coverage. Review its outputs on the imported dataset before relying on analysis results.
 
-The `data_quality_checks.sql` script provides read-only checks for table row counts, duplicate identifiers, unmatched foreign keys, missing values, non-positive quantities/prices and date coverage. Empty result sets in the exception queries indicate that no rows were flagged by those checks. Run the checks on your imported copy before using the analysis outputs.
-
-## Portfolio Improvements
-
-- Add screenshots or exported result tables for key queries.
-- Include an ER diagram showing primary and foreign keys.
-- Summarise three to five findings using actual query outputs.
-- Add query comments explaining the business purpose of each analysis.
+No numerical business findings are included here until the queries have been executed against the supplied data and the outputs have been checked.
 
 ---
-*The README describes the query logic and schema. Numerical business findings should be added only after executing the queries against the supplied dataset.*
+*Portfolio focus: SQL querying, relational data, business questions, data validation and analytical reasoning.*
