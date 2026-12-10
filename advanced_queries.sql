@@ -54,3 +54,28 @@ JOIN order_details AS od ON od.order_id = o.order_id
 JOIN pizzas AS p ON p.pizza_id = od.pizza_id
 GROUP BY DATE_FORMAT(o.order_date, '%Y-%m')
 ORDER BY order_month;
+
+-- 5. Average revenue per order (average order value)
+WITH order_revenue AS (
+    SELECT
+        o.order_id,
+        SUM(od.quantity * p.price) AS revenue
+    FROM orders AS o
+    JOIN order_details AS od ON od.order_id = o.order_id
+    JOIN pizzas AS p ON p.pizza_id = od.pizza_id
+    GROUP BY o.order_id
+)
+SELECT
+    ROUND(AVG(revenue), 2) AS average_order_value
+FROM order_revenue;
+
+-- 6. Revenue by day of week
+SELECT
+    DAYNAME(o.order_date) AS day_of_week,
+    DAYOFWEEK(o.order_date) AS weekday_number,
+    ROUND(SUM(od.quantity * p.price), 2) AS revenue
+FROM orders AS o
+JOIN order_details AS od ON od.order_id = o.order_id
+JOIN pizzas AS p ON p.pizza_id = od.pizza_id
+GROUP BY DAYNAME(o.order_date), DAYOFWEEK(o.order_date)
+ORDER BY weekday_number;
