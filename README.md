@@ -50,14 +50,20 @@ SUM(order_details.quantity * pizzas.price)
 3. Import the four dataset tables.
 4. Open `Pizza sales project on MYSQL.sql` in MySQL Workbench.
 5. Run the queries after confirming the table and column names.
-6. Review `advanced_queries.sql` for additional analysis patterns.
+6. Run `data_quality_checks.sql` to inspect the imported data before interpreting results.
+7. Review `advanced_queries.sql` for additional analysis patterns.
 
 ## Repository Contents
 
 - `Pizza sales project on MYSQL.sql` — core analysis queries
 - `advanced_queries.sql` — additional trend, contribution and ranking queries
+- `data_quality_checks.sql` — checks for duplicate keys, orphan records, missing values and invalid quantities/prices
 - `pizza_sales.zip` — dataset archive
 - `README.md` — project documentation
+
+## Data Validation
+
+The `data_quality_checks.sql` script provides read-only checks for table row counts, duplicate identifiers, unmatched foreign keys, missing values, non-positive quantities/prices and date coverage. Empty result sets in the exception queries indicate that no rows were flagged by those checks. Run the checks on your imported copy before using the analysis outputs.
 
 ## Portfolio Improvements
 
