@@ -1,2 +1,70 @@
-# MYSQL-project-on-pizza-sales
- Wrote and executed basic SQL queries including SELECT, INSERT, UPDATE, and DELETE to manage and retrieve data. Implemented primary and foreign keys to establish relationships between tables, understanding how to enforce data integrity.Performed data import/export operations using SQL scripts to populate and back up the database. 
+# Pizza Sales Analysis | MySQL
+
+## Project Overview
+
+A SQL portfolio project that analyses pizza sales data to answer practical business questions about order volume, revenue, product performance, category contribution and customer ordering patterns.
+
+## Business Questions
+
+- How many orders were placed and how many pizzas were sold?
+- What is the total revenue?
+- Which pizza types and sizes perform best?
+- Which categories contribute most to sales?
+- At what times are orders most frequent?
+- What is the average number of pizzas sold per day?
+- How does revenue change over time?
+
+## Database Schema
+
+The analysis queries use four related tables:
+
+| Table | Role | Key fields used |
+|---|---|---|
+| `orders` | Order header | `order_id`, `order_date`, `order_time` |
+| `order_details` | Items in each order | `order_details_id`, `order_id`, `pizza_id`, `quantity` |
+| `pizzas` | Pizza size and price | `pizza_id`, `pizza_type_id`, `size`, `price` |
+| `pizza_types` | Pizza names and categories | `pizza_type_id`, `name`, `category` |
+
+## Tools and SQL Concepts
+
+- MySQL and MySQL Workbench
+- SELECT, filtering, sorting and aggregation
+- INNER JOIN across related tables
+- GROUP BY and HAVING
+- Date and time functions
+- Common table expressions (CTEs)
+- Window functions for ranking and contribution analysis
+
+## Revenue Calculation
+
+Revenue is calculated from item quantity multiplied by the listed pizza price:
+
+```sql
+SUM(order_details.quantity * pizzas.price)
+```
+
+## How to Run
+
+1. Download and extract `pizza_sales.zip`.
+2. Create or select a MySQL database.
+3. Import the four dataset tables.
+4. Open `Pizza sales project on MYSQL.sql` in MySQL Workbench.
+5. Run the queries after confirming the table and column names.
+6. Review `advanced_queries.sql` for additional analysis patterns.
+
+## Repository Contents
+
+- `Pizza sales project on MYSQL.sql` — core analysis queries
+- `advanced_queries.sql` — additional trend, contribution and ranking queries
+- `pizza_sales.zip` — dataset archive
+- `README.md` — project documentation
+
+## Portfolio Improvements
+
+- Add screenshots or exported result tables for key queries.
+- Include an ER diagram showing primary and foreign keys.
+- Summarise three to five findings using actual query outputs.
+- Add query comments explaining the business purpose of each analysis.
+
+---
+*The README describes the query logic and schema. Numerical business findings should be added only after executing the queries against the supplied dataset.*
