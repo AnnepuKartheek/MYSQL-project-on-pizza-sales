@@ -36,16 +36,16 @@ LIMIT 1;
 
 
 
--- Identify the most common pizza size ordered.
+-- Identify the most popular pizza size by total pizzas sold.
 SELECT 
     pizzas.size,
-    COUNT(order_details.order_details_id) AS order_count
+    SUM(order_details.quantity) AS pizzas_sold
 FROM
     pizzas
         JOIN
     order_details ON pizzas.pizza_id = order_details.pizza_id
 GROUP BY pizzas.size
-ORDER BY order_count DESC;
+ORDER BY pizzas_sold DESC;
 
 
 
@@ -100,12 +100,13 @@ GROUP BY HOUR(order_time);
 
 
 
--- Join relevant tables to find the category-wise distribution of pizzas.
+-- Count the number of distinct pizza varieties available in each category.
 SELECT 
-    category, COUNT(name)
+    category, COUNT(*) AS pizza_variety_count
 FROM
     pizza_types
-GROUP BY category;
+GROUP BY category
+ORDER BY pizza_variety_count DESC;
 
 
 
