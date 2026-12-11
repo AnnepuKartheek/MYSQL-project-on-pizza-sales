@@ -55,3 +55,13 @@ erDiagram
 | Weekday order count | Number of distinct order headers for each weekday | Count rows in the order-level CTE grouped by weekday |
 
 For weekday average order value, each order must contribute once to the average. Do not average individual pizza-line values, because an order may contain multiple lines.
+
+
+## Additional business views
+
+| View | Business question | Calculation notes |
+|---|---|---|
+| Hourly sales performance | Which hours generate the most orders, units and gross sales? | Aggregate to one row per order before counting orders or averaging order value. |
+| Sales by pizza size | Which sizes contribute most to units and gross sales? | Summarise quantity and listed-price gross sales by size; order count is distinct orders containing that size. |
+
+These are analytical queries, not precomputed findings. Run them against the imported dataset before reporting numerical conclusions.
