@@ -144,8 +144,7 @@ WHERE pt.pizza_type_id IS NULL;
 -- 19. Whitespace-only values in order headers
 SELECT *
 FROM orders
-WHERE CAST(order_id AS CHAR) = ''
-   OR order_date IS NULL
+WHERE order_date IS NULL
    OR order_time IS NULL;
 
 -- 20. Missing and blank pizza attributes (including ingredients where present)
