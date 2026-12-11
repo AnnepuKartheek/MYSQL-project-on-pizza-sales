@@ -129,3 +129,44 @@ SELECT
 FROM order_revenue
 GROUP BY day_of_week, weekday_number
 ORDER BY weekday_number;
+
+
+-- 9. Hourly sales performance
+-- Aggregate to one row per order first, so order_count is not inflated by pizza lines.
+WITH order_revenue AS (
+    SELECT
+        o.order_id,
+        HOUR(o.order_time) AS order_hour,
+        SUM(od.quantity * p.price) AS gross_sales,
+        SUM(od.quantity) AS pizzas_sold
+    FROM orders AS o
+    JOIN order_details AS od ON od.order_id = o.order_id
+    JOIN pizzas AS p ON p.pizza_id = od.pizza_id
+    GROUP BY o.order_id, HOUR(o.order_time)
+)
+SELECT
+    order_hour,
+    COUNT(*) AS order_count,
+    SUM(pizzas_sold) AS pizzas_sold,
+    ROUND(SUM(gross_sales), 2) AS gross_sales,
+    ROUND(AVG(gross_sales), 2) AS average_order_value
+FROM order_revenue
+GROUP BY order_hour
+ORDER BY order_hour;
+
+
+-- 10. Sales performance by pizza size
+SELECT
+    p.size,
+    SUM(od.quantity) AS pizzas_sold,
+    COUNT(DISTINCT od.order_id) AS orders_containing_size,
+    ROUND(SUM(od.quantity * p.price), 2) AS gross_sales,
+    ROUND(
+        100.0 * SUM(od.quantity * p.price) /
+        NULLIF(SUM(SUM(od.quantity * p.price)) OVER (), 0),
+        2
+    ) AS gross_sales_share_pct
+FROM pizzas AS p
+JOIN order_details AS od ON od.pizza_id = p.pizza_id
+GROUP BY p.size
+ORDER BY gross_sales DESC, p.size;
