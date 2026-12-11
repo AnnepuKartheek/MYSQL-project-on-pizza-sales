@@ -67,3 +67,75 @@ SELECT
     MAX(order_date) AS last_order_date,
     COUNT(DISTINCT order_date) AS distinct_order_dates
 FROM orders;
+
+
+-- 11. Duplicate pizza SKU identifiers
+SELECT pizza_id, COUNT(*) AS occurrences
+FROM pizzas
+GROUP BY pizza_id
+HAVING COUNT(*) > 1;
+
+-- 12. Duplicate pizza type identifiers
+SELECT pizza_type_id, COUNT(*) AS occurrences
+FROM pizza_types
+GROUP BY pizza_type_id
+HAVING COUNT(*) > 1;
+
+-- 13. Missing or blank order-header fields
+SELECT *
+FROM orders
+WHERE order_id IS NULL
+   OR order_date IS NULL
+   OR order_time IS NULL;
+
+-- 14. Missing or blank pizza attributes
+SELECT *
+FROM pizzas
+WHERE pizza_id IS NULL
+   OR pizza_type_id IS NULL
+   OR size IS NULL
+   OR TRIM(size) = '';
+
+-- 15. Missing or blank pizza type descriptions
+SELECT *
+FROM pizza_types
+WHERE pizza_type_id IS NULL
+   OR name IS NULL
+   OR TRIM(name) = ''
+   OR category IS NULL
+   OR TRIM(category) = '';
+
+-- 16. Negative or zero menu prices (also covered by check 9; retained as a
+-- focused result set for investigating invalid price values).
+SELECT pizza_id, size, price
+FROM pizzas
+WHERE price <= 0;
+
+-- 17. Order details with missing or invalid identifiers
+SELECT *
+FROM order_details
+WHERE order_details_id IS NULL
+   OR order_id IS NULL
+   OR pizza_id IS NULL;
+
+-- 18. Referential-integrity summary: counts of orphan rows by relationship
+SELECT
+    'order_details -> orders' AS relationship_name,
+    COUNT(*) AS orphan_rows
+FROM order_details AS od
+LEFT JOIN orders AS o ON o.order_id = od.order_id
+WHERE o.order_id IS NULL
+UNION ALL
+SELECT
+    'order_details -> pizzas',
+    COUNT(*)
+FROM order_details AS od
+LEFT JOIN pizzas AS p ON p.pizza_id = od.pizza_id
+WHERE p.pizza_id IS NULL
+UNION ALL
+SELECT
+    'pizzas -> pizza_types',
+    COUNT(*)
+FROM pizzas AS p
+LEFT JOIN pizza_types AS pt ON pt.pizza_type_id = p.pizza_type_id
+WHERE pt.pizza_type_id IS NULL;
