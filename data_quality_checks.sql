@@ -139,3 +139,49 @@ SELECT
 FROM pizzas AS p
 LEFT JOIN pizza_types AS pt ON pt.pizza_type_id = p.pizza_type_id
 WHERE pt.pizza_type_id IS NULL;
+
+
+-- 19. Whitespace-only values in order headers
+SELECT *
+FROM orders
+WHERE CAST(order_id AS CHAR) = ''
+   OR order_date IS NULL
+   OR order_time IS NULL;
+
+-- 20. Missing and blank pizza attributes (including ingredients where present)
+SELECT *
+FROM pizza_types
+WHERE pizza_type_id IS NULL
+   OR TRIM(pizza_type_id) = ''
+   OR name IS NULL
+   OR TRIM(name) = ''
+   OR category IS NULL
+   OR TRIM(category) = ''
+   OR (ingredients IS NOT NULL AND TRIM(ingredients) = '');
+
+-- 21. Quantity values that are not whole positive numbers
+-- Quantity is expected to represent a count of pizzas.
+SELECT *
+FROM order_details
+WHERE quantity IS NULL
+   OR quantity <= 0
+   OR quantity <> FLOOR(quantity);
+
+-- 22. Explicit null/blank/invalid price audit
+SELECT *
+FROM pizzas
+WHERE price IS NULL
+   OR price <= 0
+   OR size IS NULL
+   OR TRIM(size) = '';
+
+-- 23. Order-detail records with null or blank identifiers
+SELECT *
+FROM order_details
+WHERE order_details_id IS NULL
+   OR order_id IS NULL
+   OR pizza_id IS NULL
+   OR TRIM(pizza_id) = '';
+
+-- Note: These queries are diagnostic only. Review flagged rows before making
+-- corrections; do not delete records solely because a check returns them.
