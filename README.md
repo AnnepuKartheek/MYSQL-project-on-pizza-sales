@@ -37,6 +37,7 @@ erDiagram
 | `advanced_queries.sql` | Daily/monthly trends, category share, rankings, average order value, weekday patterns and cumulative sales | CTEs, date functions, window functions |
 | `data_quality_checks.sql` | Checks identifiers, relationships, missing values, measures and date coverage | COUNT, GROUP BY, validation filters |
 | `SCHEMA_AND_METRICS.md` | Table grain, relationships and metric definitions | Data modelling and metric documentation |
+| `schema.sql` | Creates the four related tables with primary and foreign keys | DDL, relational modelling and constraints |
 
 ## SQL Concepts Demonstrated
 
@@ -61,11 +62,12 @@ This is not net revenue: the calculation does not account for discounts, taxes, 
 ## How to Run
 
 1. Download and extract `pizza_sales.zip`.
-2. Create or select a MySQL database and import the four source tables.
-3. Confirm table and column names against `SCHEMA_AND_METRICS.md`.
-4. Run `data_quality_checks.sql` and investigate any flagged records.
-5. Run `Pizza sales project on MYSQL.sql` for the core business questions.
-6. Run `advanced_queries.sql` for trends, rankings, category contribution, cumulative monthly gross sales, weekday average order value, hourly sales performance and sales by pizza size.
+2. Open `schema.sql` in MySQL Workbench and execute it to create the database and four related tables. Review the source CSV headers first; adjust column names or types if your files differ.
+3. Import the CSV data into the tables in this order: `pizza_types`, `pizzas`, `orders`, then `order_details`. This order respects the foreign-key dependencies.
+4. Confirm table and column names against `SCHEMA_AND_METRICS.md`.
+5. Run `data_quality_checks.sql` and investigate any flagged records.
+6. Run `Pizza sales project on MYSQL.sql` for the core business questions.
+7. Run `advanced_queries.sql` for trends, rankings, category contribution, cumulative monthly gross sales, weekday average order value, hourly sales performance and sales by pizza size.
 
 MySQL 8.0 or later is recommended for CTEs and window functions.
 
@@ -75,6 +77,7 @@ MySQL 8.0 or later is recommended for CTEs and window functions.
 - `advanced_queries.sql` — additional trend and ranking queries.
 - `data_quality_checks.sql` — data validation queries.
 - `SCHEMA_AND_METRICS.md` — schema and metric documentation.
+- `schema.sql` — executable table definitions and relational constraints.
 - `pizza_sales.zip` — source dataset archive.
 
 ## Results and Reproducibility
