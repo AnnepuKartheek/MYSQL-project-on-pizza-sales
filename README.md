@@ -34,7 +34,7 @@ erDiagram
 | Script | Purpose | Main SQL concepts |
 |---|---|---|
 | `Pizza sales project on MYSQL.sql` | Core sales and product questions | SELECT, JOIN, GROUP BY, aggregation |
-| `advanced_queries.sql` | Daily/monthly trends, category share, rankings, average order value and weekday patterns | CTEs, date functions, window functions |
+| `advanced_queries.sql` | Daily/monthly trends, category share, rankings, average order value, weekday patterns and cumulative sales | CTEs, date functions, window functions |
 | `data_quality_checks.sql` | Checks identifiers, relationships, missing values, measures and date coverage | COUNT, GROUP BY, validation filters |
 | `SCHEMA_AND_METRICS.md` | Table grain, relationships and metric definitions | Data modelling and metric documentation |
 
@@ -45,7 +45,7 @@ erDiagram
 - GROUP BY and HAVING.
 - Date and time functions.
 - Common table expressions (CTEs).
-- Window functions, including `DENSE_RANK()` and window aggregates.
+- Window functions, including `DENSE_RANK()`, running totals and percentage-of-total calculations.
 - Data validation for duplicate identifiers, missing values, invalid measures and referential integrity across the four related tables.
 
 ## Metric Definition and Interpretation
@@ -65,7 +65,7 @@ This is not net revenue: the calculation does not account for discounts, taxes, 
 3. Confirm table and column names against `SCHEMA_AND_METRICS.md`.
 4. Run `data_quality_checks.sql` and investigate any flagged records.
 5. Run `Pizza sales project on MYSQL.sql` for the core business questions.
-6. Run `advanced_queries.sql` for trends, rankings and contribution analysis.
+6. Run `advanced_queries.sql` for trends, rankings, category contribution, cumulative monthly gross sales and weekday average order value.
 
 MySQL 8.0 or later is recommended for CTEs and window functions.
 
