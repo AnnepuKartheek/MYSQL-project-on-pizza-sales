@@ -39,6 +39,10 @@ erDiagram
 | `SCHEMA_AND_METRICS.md` | Table grain, relationships and metric definitions | Data modelling and metric documentation |
 | `schema.sql` | Creates the four related tables with primary and foreign keys | DDL, relational modelling and constraints |
 
+## Detailed Query Documentation
+
+See [SQL_QUERY_CATALOGUE.md](SQL_QUERY_CATALOGUE.md) for a business-question-by-business-question guide to the core and advanced queries, result grain, metric interpretation, data-quality checks and common SQL analysis pitfalls.
+
 ## SQL Concepts Demonstrated
 
 - Filtering, sorting, aggregation and conditional analysis.
