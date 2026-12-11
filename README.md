@@ -65,7 +65,7 @@ This is not net revenue: the calculation does not account for discounts, taxes, 
 3. Confirm table and column names against `SCHEMA_AND_METRICS.md`.
 4. Run `data_quality_checks.sql` and investigate any flagged records.
 5. Run `Pizza sales project on MYSQL.sql` for the core business questions.
-6. Run `advanced_queries.sql` for trends, rankings, category contribution, cumulative monthly gross sales and weekday average order value.
+6. Run `advanced_queries.sql` for trends, rankings, category contribution, cumulative monthly gross sales, weekday average order value, hourly sales performance and sales by pizza size.
 
 MySQL 8.0 or later is recommended for CTEs and window functions.
 
