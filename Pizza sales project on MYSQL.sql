@@ -18,11 +18,12 @@ JOIN pizzas AS p
 -- 3. Highest-priced pizza
 SELECT
     pt.name AS pizza_name,
+    p.size,
     p.price
 FROM pizza_types AS pt
 JOIN pizzas AS p
     ON p.pizza_type_id = pt.pizza_type_id
-ORDER BY p.price DESC, pt.name ASC
+ORDER BY p.price DESC, pt.name ASC, p.size ASC
 LIMIT 1;
 
 -- 4. Most popular pizza size by quantity sold
