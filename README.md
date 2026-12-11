@@ -46,7 +46,7 @@ erDiagram
 - Date and time functions.
 - Common table expressions (CTEs).
 - Window functions, including `DENSE_RANK()` and window aggregates.
-- Data validation for keys, missing values and invalid measures.
+- Data validation for duplicate identifiers, missing values, invalid measures and referential integrity across the four related tables.
 
 ## Metric Definition and Interpretation
 
