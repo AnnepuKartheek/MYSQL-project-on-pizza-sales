@@ -44,3 +44,14 @@ erDiagram
 3. Run the core questions in `Pizza sales project on MYSQL.sql`.
 4. Run the time-series, ranking and contribution queries in `advanced_queries.sql`.
 5. Export selected result sets and summarise business implications in the project README.
+
+## Additional analysis metrics
+
+| Metric | Definition | SQL approach |
+|---|---|---|
+| Monthly sales share | A month's gross sales as a percentage of all months' gross sales | Monthly CTE plus `SUM(gross_sales) OVER ()` |
+| Cumulative monthly gross sales | Running total of gross sales in calendar-month order | `SUM(gross_sales) OVER (ORDER BY order_month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` |
+| Weekday average order value | Average gross sales per distinct order for each weekday | Calculate order-level gross sales first, then average by weekday |
+| Weekday order count | Number of distinct order headers for each weekday | Count rows in the order-level CTE grouped by weekday |
+
+For weekday average order value, each order must contribute once to the average. Do not average individual pizza-line values, because an order may contain multiple lines.
